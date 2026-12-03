@@ -1,14 +1,19 @@
 import cv2 as cv
 from yunet import YuNet
 import numpy as np
+import os
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "face_detection_yunet_2023mar.onnx")
 
 class faceDetection:
    
-    def __init__(self, model_path = r"D:\Desktop\FaceReco\face_detection_yunet_2023mar.onnx", camera_index = 0, camera_index_droid = "http://192.168.0.4:4747/video"):
+    def __init__(self, camera_index = 0, camera_index_droid = "http://192.168.0.4:4747/video"):
 
         
         self.detection_model = YuNet(
-            model_path, 
+            MODEL_PATH, 
             inputSize = [320, 320],
             confThreshold = 0.3,
             nmsThreshold = 0.3,
